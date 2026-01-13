@@ -1,6 +1,4 @@
-# Pixuli Usage Tutorial
-
-t## his guide will help you quickly get started with Pixuli image management application, including GitHub and Gitee repository source configuration, and how to configure repository sources in the interface.
+this guide will help you quickly get started with Pixuli image management application, including GitHub and Gitee repository source configuration, and how to configure repository sources in the interface.
 
 ## Table of Contents
 
