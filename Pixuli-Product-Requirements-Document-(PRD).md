@@ -1,8 +1,8 @@
 # Pixuli Product Requirements Document (PRD)
 
-* **Document Version**: 1.1
+* **Document Version**: 1.3
 * **Created Date**: 2025-01-27
-* **Last Updated**: 2025-01-28
+* **Last Updated**: 2025-01-29
 * **Project Name**: Pixuli - Intelligent Image Management Application
 
 ---
@@ -95,11 +95,17 @@ Pixuli/
 | Capability | Web | Desktop | Mobile |
 |------------|-----|---------|--------|
 | Repository Source Management (GitHub/Gitee) | ✅ | ✅ | ✅ |
-| Image CRUD | ✅ | ✅ | ✅ |
-| Slideshow / Timeline Browsing | ✅ | ✅ | ✅ |
+| Image CRUD | ✅ | ✅ | ✅ (Batch upload/edit: ⏳ High priority) |
+| Slideshow / Timeline Browsing | ✅ | ✅ | ✅ (Slideshow implemented) |
 | Operation Log | ✅ | ✅ | ❌ To be implemented |
-| PWA / Offline | ✅ | — | — |
+| PWA / Offline | ✅ | ⏳ To be implemented | ⏳ Medium priority |
 | Format Conversion / Compression / Editing | Framework ready, logic pending | Framework ready, logic pending | ✅ Partially implemented |
+| Batch Edit Metadata | ⏳ To be implemented | ⏳ To be implemented | ⏳ High priority |
+| Layout Optimization (Columns/Waterfall) | ⏳ To be implemented | ⏳ To be implemented | ⏳ Medium priority |
+| Private Repository Access Control | ⏳ To be implemented | ⏳ To be implemented | ⏳ Medium priority |
+| AI Features Integration | ⏳ To be implemented | ⏳ To be implemented | ⏳ Low priority |
+| Favorites and Grouping | ⏳ To be implemented | ⏳ To be implemented | ⏳ Low priority |
+| Statistics and Insights | ⏳ To be implemented | ⏳ To be implemented | ⏳ Low priority |
 | Camera / Gallery | — | — | ✅ |
 
 ---
@@ -138,7 +144,7 @@ Pixuli/
 | ID | Requirement | Priority | Status | Platforms |
 |----|-------------|----------|--------|-----------|
 | F-CRUD-C01 | Single image upload with metadata (name, description, tags, etc.) | P0 | ✅ | All platforms |
-| F-CRUD-C02 | Batch image upload with progress display (progress bar/percentage) | P0 | ✅ | All platforms |
+| F-CRUD-C02 | Batch image upload with progress display (progress bar/percentage) | P0 | ✅ Web/Desktop; ⏳ Mobile (high priority) | Web / Desktop / Mobile |
 | F-CRUD-C03 | Mobile: Support camera capture and gallery selection for upload | P0 | ✅ | Mobile |
 
 #### 4.2.2 Read
@@ -157,6 +163,7 @@ Pixuli/
 | ID | Requirement | Priority | Status | Platforms |
 |----|-------------|----------|--------|-----------|
 | F-CRUD-U01 | Edit image metadata (description, tags, etc.), support rename detection | P0 | ✅ | All platforms |
+| F-CRUD-U02 | Batch edit metadata (tags, description, name) for multiple images | P1 | ⏳ To be implemented | Web / Desktop / Mobile |
 
 #### 4.2.4 Delete
 
@@ -177,6 +184,7 @@ Pixuli/
 | F-BROWSE-02 | Slideshow mode: Auto/manual playback, transition animations, loop, etc. | P0 | ✅ | Web / Desktop |
 | F-BROWSE-03 | Timeline mode: Grouped display by time | P0 | ✅ | Web / Desktop |
 | F-BROWSE-04 | Sidebar menu to switch between the three modes and route to corresponding pages | P0 | ✅ | Web / Desktop |
+| F-BROWSE-05 | Mobile: Slideshow playback with auto/manual modes, transitions, loop, controls | P0 | ✅ | Mobile |
 
 ---
 
@@ -277,12 +285,91 @@ Pixuli/
 
 ---
 
-### 4.10 Desktop Extensions (To be Implemented / Partially Implemented)
+### 4.10 Web/Desktop Extensions (Partially Implemented / Planned)
+
+**Overview**: Enhanced features and experience optimizations for Web and Desktop platforms.
 
 | ID | Requirement | Priority | Status | Platforms |
 |----|-------------|----------|--------|-----------|
-| F-DESK-01 | Integrate electron-updater, support update check, download, and installation | P1 | ⏳ To be implemented | Desktop |
-| F-DESK-02 | System tray icon, tray menu, minimize to tray, tray notifications | P1 | ⏳ To be implemented | Desktop |
+| F-WEB-DESK-01 | Batch edit metadata (tags, description, name) | P1 | ⏳ To be implemented | Web / Desktop |
+| F-WEB-DESK-02 | Grid layout optimization (column switching, waterfall, list view) | P1 | ⏳ To be implemented | Web / Desktop |
+| F-WEB-DESK-03 | Loading experience optimization (skeleton screens, lazy loading optimization, preloading) | P1 | ⏳ To be implemented | Web / Desktop |
+| F-WEB-DESK-04 | Private repository image access control (auto-detect repository type, token-based access) | P1 | ⏳ To be implemented | Web / Desktop |
+| F-WEB-DESK-05 | Enhanced error handling (retry mechanism, clear error messages, error recovery) | P1 | ⏳ To be implemented | Web / Desktop |
+| F-WEB-DESK-06 | Desktop offline support (offline browsing, upload queue, network status detection) | P1 | ⏳ To be implemented | Desktop |
+| F-WEB-DESK-07 | Web touch device gesture support (long-press menu, swipe operations) | P2 | ⏳ To be implemented | Web |
+| F-WEB-DESK-08 | AI features integration (auto-tagging, scene recognition, OCR, object detection) | P2 | ⏳ To be implemented | Web / Desktop |
+| F-WEB-DESK-09 | Favorites and grouping (favorites, custom albums, tag management) | P2 | ⏳ To be implemented | Web / Desktop |
+| F-WEB-DESK-10 | Statistics and insights (storage usage, image count, upload history, operation statistics) | P2 | ⏳ To be implemented | Web / Desktop |
+| F-WEB-DESK-11 | Quick actions (recent uploads, common tags, quick upload templates) | P2 | ⏳ To be implemented | Web / Desktop |
+| F-WEB-DESK-12 | Animation and transitions (page transitions, loading animations, feedback animations) | P2 | ⏳ To be implemented | Web / Desktop |
+| F-WEB-DESK-13 | Accessibility support (screen reader, keyboard navigation, font size, high contrast) | P2 | ⏳ To be implemented | Web / Desktop |
+| F-WEB-DESK-14 | Performance optimization (image caching strategy, virtual lists, compressed image cache) | P2 | ⏳ To be implemented | Web / Desktop |
+| F-WEB-DESK-15 | Sharing and collaboration (share links, QR code generation, multi-user editing) | P2 | ⏳ To be implemented | Web / Desktop |
+| F-WEB-DESK-16 | Desktop auto-update (electron-updater, update check, download, and installation) | P1 | ⏳ To be implemented | Desktop |
+| F-WEB-DESK-17 | Desktop system tray (tray icon, tray menu, minimize to tray, tray notifications) | P1 | ⏳ To be implemented | Desktop |
+
+---
+
+### 4.11 Mobile Extensions (Partially Implemented / Planned)
+
+**Overview**: Mobile-specific features and enhancements based on mobile platform capabilities.
+
+| ID | Requirement | Priority | Status | Platforms |
+|----|-------------|----------|--------|-----------|
+| F-MOBILE-01 | Batch upload with progress tracking and error handling | P0 | ⏳ High priority | Mobile |
+| F-MOBILE-02 | Batch edit metadata (tags, description, name) for multiple images | P0 | ⏳ High priority | Mobile |
+| F-MOBILE-03 | Grid layout optimization (2/3/4 columns, waterfall, list view) | P1 | ⏳ Medium priority | Mobile |
+| F-MOBILE-04 | Loading experience optimization (skeleton screens, lazy loading, preloading) | P1 | ⏳ Medium priority | Mobile |
+| F-MOBILE-05 | Private repository image access control (auto-detect repo type, token-based access) | P1 | ⏳ Medium priority | Mobile |
+| F-MOBILE-06 | Enhanced error handling (retry mechanism, clear error messages) | P1 | ⏳ Medium priority | Mobile |
+| F-MOBILE-07 | Offline support (offline browsing, upload queue, network status detection) | P1 | ⏳ Medium priority | Mobile |
+| F-MOBILE-08 | Gesture enhancements (long-press menu, swipe to delete, double-tap zoom) | P1 | ⏳ Medium priority | Mobile |
+| F-MOBILE-09 | AI features integration (auto-tagging, scene recognition, OCR, object detection) | P2 | ⏳ Low priority | Mobile |
+| F-MOBILE-10 | Favorites and grouping (favorites, custom albums, tag management) | P2 | ⏳ Low priority | Mobile |
+| F-MOBILE-11 | Statistics and insights (storage usage, image count, upload history) | P2 | ⏳ Low priority | Mobile |
+| F-MOBILE-12 | Quick actions (recent uploads, common tags, quick upload) | P2 | ⏳ Low priority | Mobile |
+| F-MOBILE-13 | Animation and transitions (page transitions, loading animations, feedback animations) | P2 | ⏳ Low priority | Mobile |
+| F-MOBILE-14 | Accessibility support (screen reader, keyboard navigation, font size) | P2 | ⏳ Low priority | Mobile |
+| F-MOBILE-15 | Performance optimization (image caching, virtual lists, compressed image cache) | P2 | ⏳ Low priority | Mobile |
+| F-MOBILE-16 | Sharing and collaboration (share links, QR codes, multi-user editing) | P2 | ⏳ Low priority | Mobile |
+
+---
+
+### 4.12 Server Features (Planned / In Development)
+
+**Overview**: Optional backend service (Pixuli Server) providing enhanced capabilities including MCP Server, image repository management, authentication, and advanced features.
+
+#### 4.12.1 Core Features (High Priority)
+
+| ID | Requirement | Priority | Status | Platform |
+|----|-------------|----------|--------|----------|
+| F-SERVER-01 | MCP Server core functionality (Model Context Protocol support, model management, context management, model interaction) | P0 | ⏳ High priority | Server |
+| F-SERVER-02 | Image repository core functionality (image storage management, metadata management, version control, RESTful API) | P0 | ⏳ High priority | Server |
+| F-SERVER-03 | Authentication and authorization system (JWT authentication, RBAC, security features, rate limiting) | P0 | ⏳ High priority | Server |
+
+#### 4.12.2 Enhanced Features (Medium Priority)
+
+| ID | Requirement | Priority | Status | Platform |
+|----|-------------|----------|--------|----------|
+| F-SERVER-04 | Intelligent search (AI-based image search, full-text search with Elasticsearch, search performance optimization) | P1 | ⏳ Medium priority | Server |
+| F-SERVER-05 | Batch processing (batch upload, batch operations, task queue with Bull/BullMQ) | P1 | ⏳ Medium priority | Server |
+| F-SERVER-06 | Caching and performance optimization (Redis caching, database optimization, CDN integration) | P1 | ⏳ Medium priority | Server |
+| F-SERVER-07 | Monitoring and logging system (Prometheus metrics, Winston logging, Grafana dashboards) | P1 | ⏳ Medium priority | Server |
+| F-SERVER-08 | Error handling and fault tolerance (unified error responses, retry mechanisms, circuit breakers, Sentry integration) | P1 | ⏳ Medium priority | Server |
+
+#### 4.12.3 Extended Features (Low Priority)
+
+| ID | Requirement | Priority | Status | Platform |
+|----|-------------|----------|--------|----------|
+| F-SERVER-09 | Image processing service integration (compression, format conversion, resize, crop) | P2 | ⏳ Low priority | Server |
+| F-SERVER-10 | Webhook and event system (webhook registration, event pub/sub, event history) | P2 | ⏳ Low priority | Server |
+| F-SERVER-11 | Data import/export (metadata export/import, batch operations, task management) | P2 | ⏳ Low priority | Server |
+| F-SERVER-12 | Multi-tenant support (tenant management, resource isolation, billing and statistics) | P2 | ⏳ Low priority | Server |
+| F-SERVER-13 | API rate limiting and quota management (IP/user/endpoint-based rate limiting, storage/request quotas) | P2 | ⏳ Low priority | Server |
+| F-SERVER-14 | Documentation and testing (Swagger/OpenAPI docs, comprehensive test coverage >80%) | P2 | ⏳ Low priority | Server |
+| F-SERVER-15 | Internationalization support (multi-language error messages, timezone support) | P2 | ⏳ Low priority | Server |
+| F-SERVER-16 | GraphQL API support (GraphQL schema, queries/mutations/subscriptions, coexist with REST) | P2 | ⏳ Low priority | Server |
 
 ---
 
@@ -322,21 +409,40 @@ Pixuli/
 
 ## VI. Integration with Optional Backend (Pixuli Server)
 
-Pixuli frontend defaults to **GitHub / Gitee** as storage and does not require a self-hosted backend. If **Pixuli Server** is used, the following integration requirements apply:
+Pixuli frontend defaults to **GitHub / Gitee** as storage and does not require a self-hosted backend. **Pixuli Server** is an optional backend service that provides enhanced capabilities including:
+
+- **MCP Server**: Model Context Protocol support for AI model integration
+- **Image Repository**: Advanced image storage and management with version control
+- **Authentication & Authorization**: JWT-based authentication and RBAC
+- **Intelligent Search**: AI-based image search and full-text search
+- **Batch Processing**: Task queue for large-scale image processing
+- **Monitoring & Logging**: Comprehensive monitoring and logging capabilities
 
 ### 6.1 Server Capabilities Overview
 
+**Current Implementation** (as per `server/README.md`):
 - Image upload, list, detail, metadata update, deletion
 - Local storage and MinIO object storage
 - API Key authentication
 - Tags and simple queries
 
+**Planned Features** (see Section 4.12 for detailed requirements):
+- MCP Server core functionality
+- Enhanced image repository with version control
+- Complete authentication and authorization system
+- Intelligent search with Elasticsearch
+- Batch processing with task queues
+- Caching and performance optimization
+- Monitoring and logging systems
+
 ### 6.2 Frontend-Server Integration Requirements (if enabled)
 
 - Use Server-provided REST API (e.g., `/api/images/*`) for upload, list, delete, metadata update.
 - Switch between "repository source" and "Server source" via environment variables or configuration, and abstract as "current image hosting source" in the frontend.
+- Support future GraphQL API (when implemented) alongside REST API.
+- Integrate with MCP Server for AI-powered features (when available).
 
-Refer to `server/README.md` and Swagger documentation for specific interfaces.
+Refer to `server/README.md`, Swagger documentation, and [Server Feature Roadmap](https://github.com/trueLoving/Pixuli/blob/main/.local/03-inbox/Server-FEATURE_ROADMAP.md) for specific interfaces and planned features.
 
 ---
 
@@ -358,6 +464,8 @@ Refer to `server/README.md` and Swagger documentation for specific interfaces.
 - [Server Documentation](https://github.com/trueLoving/Pixuli/blob/main/server/README.md)
 - [Common Package Documentation](https://github.com/trueLoving/Pixuli/blob/main/packages/common/README.md)
 - [WASM Package Documentation](https://github.com/trueLoving/Pixuli/blob/main/packages/wasm/README.md)
+- [Mobile Roadmap](https://github.com/trueLoving/Pixuli/blob/main/.local/03-inbox/MOBILE-ROADMAP.md) - Mobile feature roadmap and priorities
+- [Server Feature Roadmap](https://github.com/trueLoving/Pixuli/blob/main/.local/03-inbox/Server-FEATURE_ROADMAP.md) - Server feature roadmap and priorities
 
 ### 8.2 Revision History
 
@@ -365,6 +473,8 @@ Refer to `server/README.md` and Swagger documentation for specific interfaces.
 |---------|------|---------|--------|
 | 1.0 | 2025-01-27 | Initial draft, based on repository code and documentation | — |
 | 1.1 | 2025-01-28 | Synced with implementation: Operation log Web/Desktop implemented | — |
+| 1.2 | 2025-01-29 | Updated based on Mobile and Server roadmaps: Mobile batch upload/edit status, Mobile slideshow, Server features (MCP, repository, auth, etc.) | — |
+| 1.3 | 2025-01-29 | Extended requirements: Incorporated Mobile extension features suitable for Web/Desktop into requirements planning (batch edit, layout optimization, loading optimization, private repository, error handling, offline, AI, favorites/grouping, statistics, quick actions, animation, accessibility, performance optimization, sharing/collaboration, etc.) | — |
 
 ---
 
