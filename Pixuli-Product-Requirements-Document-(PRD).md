@@ -1,5 +1,3 @@
-# Pixuli Product Requirements Document (PRD)
-
 - **Document Version**: 1.4
 - **Created Date**: 2025-01-27
 - **Last Updated**: 2025-01-29
